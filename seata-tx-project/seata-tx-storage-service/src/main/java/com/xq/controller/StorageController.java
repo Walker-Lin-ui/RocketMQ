@@ -1,0 +1,23 @@
+package com.xq.controller;
+
+
+import com.xq.domain.CommonResult;
+import com.xq.service.StorageService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+
+@RestController
+public class StorageController {
+
+    @Autowired
+    private StorageService storageService;
+
+    //RequestMapping默认GET POST请求都支持，根据前端自动适应
+    @RequestMapping(value = "/storage/decrease")
+    public CommonResult decrease(Long productId, Integer count) {
+        storageService.decrease(productId, count);
+        return new CommonResult(200, "扣减库存成功",null);
+    }
+}
